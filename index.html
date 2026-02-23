@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💣 Protocolo Arsenal Completo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #60ABAE 0%, #9FCCCE 100%);
+            min-height: 100vh;
+            padding: 10px;
+            color: #444;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #60ABAE, #4D9DA0);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .week-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: #f8f9fa;
+            border-bottom: 2px solid #e9ecef;
+        }
+        
+        .week-nav button {
+            background: #FF9A76;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .week-nav button:active {
+            transform: scale(0.95);
+        }
+        
+        .week-nav button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .week-info {
+            font-weight: bold;
+            font-size: 18px;
+        }
+        
+        .fase-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+        
+        .fase-1 { background: #60ABAE; color: white; }
+        .fase-2 { background: #B7D251; color: white; }
+        .fase-3 { background: #FF9A76; color: white; }
+        
+        .content {
+            padding: 20px;
+        }
+        
+        .day-card {
+            background: #F0F9F9;
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-left: 5px solid #60ABAE;
+        }
+        
+        .day-card.gluteos {
+            border-left-color: #4D9DA0;
+            background: #E8F5F5;
+        }
+        
+        .day-card.brazos {
+            border-left-color: #B7D251;
+            background: #F7FCE8;
+        }
+        
+        .day-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .day-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: #3D7E82;
+        }
+        
+        .day-badge {
+            font-size: 11px;
+            padding: 3px 10px;
+            border-radius: 10px;
+            background: #FF9A76;
+            color: white;
+        }
+        
+        .day-card.gluteos .day-badge {
+            background: #60ABAE;
+        }
+        
+        .day-card.brazos .day-badge {
+            background: #B7D251;
+            color: white;
+        }
+        
+        .activity {
+            display: flex;
+            align-items: flex-start;
+            margin: 8px 0;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        .activity input[type="checkbox"] {
+            margin-right: 10px;
+            margin-top: 3px;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+        
+        .activity-text {
+            flex: 1;
+        }
+        
+        .meso-box {
+            background: #F0FCE8;
+            border: 2px solid #B7D251;
+            border-radius: 10px;
+            padding: 10px;
+            margin: 10px 0;
+        }
+        
+        .meso-title {
+            font-weight: bold;
+            color: #6B9B2E;
+            margin-bottom: 5px;
+        }
+        
+        .time-badge {
+            display: inline-block;
+            background: #e9ecef;
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-size: 12px;
+            margin-top: 5px;
+            color: #666;
+        }
+        
+        .products-summary {
+            background: #E8F5F5;
+            border: 2px solid #FF9A76;
+            border-radius: 10px;
+            padding: 10px;
+            margin-top: 10px;
+            font-size: 13px;
+            color: #D67757;
+        }
+        
+        .tips {
+            background: #F7FCE8;
+            border-left: 4px solid #B7D251;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .tips h3 {
+            margin-bottom: 10px;
+            color: #6B9B2E;
+        }
+        
+        .tips ul {
+            margin-left: 20px;
+        }
+        
+        .tips li {
+            margin: 5px 0;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>💣 Protocolo Arsenal Completo</h1>
+            <p>Abdomen + Glúteos + Brazos - 15 Semanas</p>
+        </div>
+        
+        <div class="week-nav">
+            <button onclick="changeWeek(-1)" id="prevBtn">◀ Ant</button>
+            <div style="text-align: center;">
+                <div class="week-info" id="weekInfo">Semana 1</div>
+                <div class="fase-badge fase-1" id="faseInfo">FASE 1</div>
+            </div>
+            <button onclick="changeWeek(1)" id="nextBtn">Sig ▶</button>
+        </div>
+        
+        <div class="content" id="content"></div>
+    </div>
+
+    <script>
+        let currentWeek = 1;
+        
+        const protocol = {
+            1: { fase: 1, nombre: 'FASE 1 - LÍTICA' },
+            2: { fase: 1, nombre: 'FASE 1 - LÍTICA' },
+            3: { fase: 1, nombre: 'FASE 1 - LÍTICA' },
+            4: { fase: 1, nombre: 'FASE 1 - LÍTICA' },
+            5: { fase: 1, nombre: 'FASE 1 - LÍTICA' },
+            6: { fase: 2, nombre: 'FASE 2 - METABÓLICA' },
+            7: { fase: 2, nombre: 'FASE 2 - METABÓLICA' },
+            8: { fase: 2, nombre: 'FASE 2 - METABÓLICA' },
+            9: { fase: 2, nombre: 'FASE 2 - METABÓLICA' },
+            10: { fase: 2, nombre: 'FASE 2 - METABÓLICA' },
+            11: { fase: 3, nombre: 'FASE 3 - DRENANTE' },
+            12: { fase: 3, nombre: 'FASE 3 - DRENANTE' },
+            13: { fase: 3, nombre: 'FASE 3 - DRENANTE' },
+            14: { fase: 3, nombre: 'FASE 3 - DRENANTE' },
+            15: { fase: 3, nombre: 'FASE 3 - DRENANTE' }
+        };
+        
+        function getWeekData(week) {
+            const fase = protocol[week].fase;
+            
+            const data = {
+                lunes: {
+                    actividades: [
+                        "⚡ Lipo Laser abdomen 20min",
+                        fase === 1 ? "🌊 Cavitación 40KHZ 25min" : fase === 2 ? "🌊 Cavitación 40KHZ 20min" : "🌊 Cavitación 40KHZ 15min"
+                    ],
+                    meso: {
+                        titulo: "💉 MESO ABDOMEN" + (fase === 1 ? " DOBLE:" : ":"),
+                        items: fase === 1 ? [
+                            "💣 Liporeduce 1amp - Love handles",
+                            "💉 Mesolipo 1amp - Abdomen superior",
+                            "🧬 Lipoenzimas 1amp"
+                        ] : ["💣 Liporeduce 1amp - " + (fase === 2 ? "Zonas rebeldes" : "Retoques finales")]
+                    },
+                    final: [
+                        "🌊 Vacuum RF abdomen 15min (30%)",
+                        fase === 3 ? "🔥 RF Hexapolar abdomen 25min" : "🔥 RF glúteos 15min",
+                        fase === 3 ? "❄️ Cold 10min" : "❄️ Cold 5min"
+                    ],
+                    tiempo: fase === 1 ? "~95min" : fase === 2 ? "~85min" : "~100min",
+                    productos: fase === 1 ? "3 amps" : "1 amp"
+                },
+                martes: {
+                    tipo: "brazos",
+                    abdomen: [
+                        fase === 1 ? "🔥 RF Tripolar abdomen 25min" : fase === 2 ? "🔥 RF Hexapolar abdomen 25min" : "🔥 RF Hexapolar abdomen 30min",
+                        "⚡ EMS TVA 30min (M3/M4, gel, 50-60)"
+                    ],
+                    brazos: [
+                        fase === 1 ? "⚡ Lipo Laser brazos 20min" : fase === 2 ? "⚡ Lipo Laser brazos 25min" : "⚡ Lipo Laser brazos 30min",
+                        fase === 1 ? "⚡ EMS tríceps 20min" : fase === 2 ? "⚡ EMS tríceps 25min" : "⚡ EMS tríceps 30min",
+                        fase === 1 ? "🔥 RF brazos 15min" : fase === 2 ? "🔥 RF brazos 20min" : "🔥 RF brazos 25min"
+                    ],
+                    extras: fase === 1 ? ["✨ BIO facial 10min"] : fase === 2 ? ["✨ BIO brazos 15min", "💡 LED facial 10min"] : ["✨ BIO brazos 20min", "🌊 Vacuum brazos 10min (20%)", "💡 LED facial 15min"],
+                    cold: fase === 3 ? "❄️ Cold 10min" : "❄️ Cold 5min",
+                    tiempo: fase === 1 ? "~125min" : fase === 2 ? "~155min" : "~200min",
+                    badge: fase === 3 ? "💪 BRAZOS MÁXIMO" : "💪 BRAZOS"
+                },
+                miercoles: {
+                    tipo: "gluteos",
+                    inicio: ["🏃 Ejercicio GLÚTEOS gym"],
+                    meso: { titulo: "💉 MESO GLÚTEOS:", items: ["🍑 GluteoLift 1amp (5ml)"] },
+                    actividades: [
+                        "⚡ EMS GLÚTEOS 25min (M1/M2, 60)",
+                        "⚡ EMS TVA 20min (M3/M4, 50-60)",
+                        fase === 1 ? "🔥 RF Hexapolar glúteos 20min" : fase === 3 ? "🔥 RF Hexapolar glúteos 25min" : "🔥 RF Hexapolar glúteos 20min",
+                        "⚡ Lipo Laser abdomen 15min",
+                        fase === 3 ? "❄️ Cold 10min" : "❄️ Cold 5min"
+                    ],
+                    tiempo: fase === 1 ? "~95min" : fase === 3 ? "~100min" : "~95min",
+                    productos: "1 amp"
+                },
+                jueves: {
+                    tipo: "brazos",
+                    inicio: [
+                        "🏃 Ejercicio tarde",
+                        "⚡ EMS TVA 30min",
+                        fase === 1 ? "🔥 RF Quadrupole abdomen 20min" : fase === 3 ? "🔥 RF Quadrupole abdomen 25min" : "🔥 RF Quadrupole abdomen 20min"
+                    ],
+                    brazos: [
+                        fase === 1 ? "⚡ Lipo Laser brazos 20min" : fase === 2 ? "⚡ Lipo Laser brazos 25min" : "⚡ Lipo Laser brazos 30min",
+                        fase === 1 ? "⚡ EMS tríceps 20min" : fase === 2 ? "⚡ EMS tríceps 25min" : "⚡ EMS tríceps 30min",
+                        fase === 1 ? "🔥 RF brazos 15min" : fase === 2 ? "🔥 RF brazos 20min" : "🔥 RF brazos 25min"
+                    ],
+                    extras: fase === 1 ? ["✨ BIO brazos 10min"] : fase === 2 ? ["✨ BIO brazos 15min", "💡 LED 10min"] : ["✨ BIO brazos 20min", "🌊 Vacuum brazos 10min", "💡 LED 15min"],
+                    cold: fase === 3 ? "❄️ Cold 10min" : "❄️ Cold 5min",
+                    tiempo: fase === 1 ? "~120min" : fase === 2 ? "~150min" : "~195min"
+                },
+                viernes: {
+                    inicio: [
+                        "🏃 Ejercicio AM",
+                        "⚡ Lipo Laser INTENSO 30min",
+                        "⚡ EMS TVA 25min"
+                    ],
+                    meso: {
+                        titulo: "💉 MESO ABDOMEN PM:",
+                        items: fase === 1 ? ["💉 Mesolipo 1amp", "🧬 Lipoenzimas 1amp"] : fase === 2 ? ["🔥 Hidroslim 1amp"] : ["🌊 Alcachofa 1amp"]
+                    },
+                    final: [
+                        fase === 1 ? "🔥 Tripolar RF 15min" : "🔥 Hexapolar RF 15min",
+                        fase === 3 ? "🌊 Vacuum SUAVE 20min (30%)" : "🌊 Vacuum SUAVE 15min (30%)",
+                        fase === 3 ? "❄️ Cold 10min" : "❄️ Cold 5min"
+                    ],
+                    tiempo: "~105min",
+                    productos: fase === 1 ? "2 amps" : "1 amp"
+                },
+                sabado: {
+                    tipo: "gluteos",
+                    meso: { titulo: "💉 MESO GLÚTEOS:", items: ["🍑 GluteoLift 1amp (5ml)"] },
+                    actividades: [
+                        "⚡ EMS GLÚTEOS 30min (M1/M2, 60)",
+                        "⚡ EMS TVA 25min (M3/M4, 50-60)",
+                        fase === 3 ? "🌊 Vacuum glúteos DOBLE 25min" : "🌊 Vacuum glúteos 20min (40%)",
+                        "🔥 RF Hexapolar glúteos 20min",
+                        fase === 1 ? "⚡ Lipo Laser abdomen 15min" : "⚡ Lipo Laser abdomen 20min"
+                    ],
+                    extras: fase === 1 ? ["🔥 RF Tripolar abdomen 15min", "💡 LED corporal 15min"] : fase === 2 ? ["🔥 RF Tripolar abdomen 15min", "💡 LED corporal 15min"] : ["🌊 Vacuum abdomen 15min", "💡 LED corporal 15min", "✨ BIO corporal 15min"],
+                    cold: "❄️ Cold 10min",
+                    tiempo: fase === 1 ? "~160min" : fase === 2 ? "~165min" : "~175min",
+                    productos: "1 amp",
+                    badge: fase === 3 ? "🌊 DRENAJE TOTAL" : "🔥 DÍA COMPLETO"
+                },
+                domingo: {
+                    actividades: [
+                        "🏃 Ejercicio completo",
+                        fase === 3 ? "❄️ Cold 10min" : "🔥 RF Tripolar 20min"
+                    ],
+                    extras: fase === 3 ? [] : ["✨ BIO 10min", "❄️ Cold 5min"],
+                    tiempo: fase === 3 ? "~10min" : "~35min",
+                    nota: "🚫 NO EMS (recuperación)"
+                }
+            };
+            
+            return data;
+        }
+        
+        function renderDay(name, data) {
+            let html = `<div class="day-card ${data.tipo || ''}">`;
+            html += `<div class="day-header"><div class="day-name">${name}</div>`;
+            if (data.badge) html += `<div class="day-badge">${data.badge}</div>`;
+            html += `</div>`;
+            
+            if (data.inicio) data.inicio.forEach(a => html += `<div class="activity"><input type="checkbox" onchange="save()"><div class="activity-text">${a}</div></div>`);
+            if (data.abdomen) data.abdomen.forEach(a => html += `<div class="activity"><input type="checkbox" onchange="save()"><div class="activity-text">${a}</div></div>`);
+            if (data.actividades) data.actividades.forEach(a => html += `<div class="activity"><input type="checkbox" onchange="save()"><div class="activity-text">${a}</div></div>`);
+            
+            if (data.meso) {
+                html += `<div class="meso-box"><div class="meso-title">${data.meso.titulo}</div>`;
+                data.meso.items.forEach(i => html += `<div class="activity"><input type="checkbox" onchange="save()"><div class="activity-text">${i}</div></div>`);
+                html += `</div>`;
+            }
+            
+            if (data.brazos) {
+                html += `<div style="margin:10px 0;padding:10px;background:rgba(183,210,81,0.15);border-radius:8px;border-left:3px solid #B7D251;"><div style="font-weight:bold;margin-bottom:5px;color:#6B9B2E;">💪 BRAZOS:</div>`;
+                data.brazos.forEach(a => html += `<div class="activity"><input type="checkbox" onchange="save()"><div class="activity-text">${a}</div></div>`);
+                html += `</div>`;
+            }
+            
+            if (data.extras) data.extras.forEach(a => html += `<div class="activity"><input type="checkbox" onchange="save()"><div class="activity-text">${a}</div></div>`);
+            if (data.final) data.final.forEach(a => html += `<div class="activity"><input type="checkbox" onchange="save()"><div class="activity-text">${a}</div></div>`);
+            if (data.cold) html += `<div class="activity"><input type="checkbox" onchange="save()"><div class="activity-text">${data.cold}</div></div>`;
+            
+            if (data.tiempo) html += `<div class="time-badge">⏱️ ${data.tiempo}</div>`;
+            if (data.productos) html += `<div class="products-summary">💊 Productos: ${data.productos}</div>`;
+            if (data.nota) html += `<div style="margin-top:10px;font-style:italic;color:#666;">${data.nota}</div>`;
+            
+            html += `</div>`;
+            return html;
+        }
+        
+        function render() {
+            const info = protocol[currentWeek];
+            document.getElementById('weekInfo').textContent = `Semana ${currentWeek}`;
+            const badge = document.getElementById('faseInfo');
+            badge.textContent = info.nombre;
+            badge.className = `fase-badge fase-${info.fase}`;
+            
+            const week = getWeekData(currentWeek);
+            let html = '';
+            html += renderDay('LUNES', week.lunes);
+            html += renderDay('MARTES', week.martes);
+            html += renderDay('MIÉRCOLES', week.miercoles);
+            html += renderDay('JUEVES', week.jueves);
+            html += renderDay('VIERNES', week.viernes);
+            html += renderDay('SÁBADO', week.sabado);
+            html += renderDay('DOMINGO', week.domingo);
+            
+            html += `<div class="tips"><h3>🏆 REGLAS</h3><ul>`;
+            html += `<li>💧 Agua 3-4L diarios</li>`;
+            html += `<li>💉 Gel conductor en EMS/RF/BIO</li>`;
+            html += `<li>❄️ Cold siempre al final</li>`;
+            html += `<li>🍑 Cojín 48h post-GluteoLift</li>`;
+            html += `<li>💪 Brazos: máquina 2 días, gym otros</li>`;
+            html += `</ul></div>`;
+            
+            document.getElementById('content').innerHTML = html;
+            document.getElementById('prevBtn').disabled = currentWeek === 1;
+            document.getElementById('nextBtn').disabled = currentWeek === 15;
+            load();
+        }
+        
+        function changeWeek(d) {
+            const n = currentWeek + d;
+            if (n >= 1 && n <= 15) {
+                currentWeek = n;
+                render();
+            }
+        }
+        
+        function setCookie(name, value, days) {
+            const expires = new Date(Date.now() + days * 864e5).toUTCString();
+            document.cookie = name + '=' + encodeURIComponent(value) + '; expires=' + expires + '; path=/; SameSite=Lax';
+        }
+
+        function getCookie(name) {
+            return document.cookie.split('; ').reduce((r, v) => {
+                const parts = v.split('=');
+                return parts[0] === name ? decodeURIComponent(parts[1]) : r;
+            }, null);
+        }
+
+        function save() {
+            const boxes = document.querySelectorAll('input[type="checkbox"]');
+            const states = Array.from(boxes).map(b => b.checked);
+            setCookie('w' + currentWeek, JSON.stringify(states), 365);
+        }
+
+        function load() {
+            const saved = getCookie('w' + currentWeek);
+            if (saved) {
+                try {
+                    const states = JSON.parse(saved);
+                    document.querySelectorAll('input[type="checkbox"]').forEach((b, i) => b.checked = states[i] || false);
+                } catch(e) {}
+            }
+        }
+
+        // Calcular semana actual desde el inicio del protocolo (4 feb 2026)
+        const startDate = new Date('2026-02-04');
+        const today = new Date();
+        const daysElapsed = Math.floor((today - startDate) / (1000 * 60 * 60 * 24));
+        if (daysElapsed >= 0) {
+            currentWeek = Math.min(Math.max(Math.ceil((daysElapsed + 1) / 7), 1), 15);
+        }
+
+        render();
+    </script>
+</body>
+</html>
